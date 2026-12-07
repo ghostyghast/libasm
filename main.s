@@ -1,11 +1,9 @@
-bits 64
-
 section .data
-msg:	db "Hello, World!", 10, 0
-msg_len equ $ - msg
+	msg:	db "Hello, World!", 10, 0
+	msg_len equ $ - msg
 
 section .text
-global _start
+	global _start
 
 _start: 
 	; sys_write
