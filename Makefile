@@ -1,4 +1,6 @@
-NAME = asem
+NAME = libasm.a
+
+EXEC_NAME = asem
 
 SRC = $(wildcard *.a)
 
@@ -16,15 +18,20 @@ LINKER_FLAGS = -static -nostdlib
 	echo compiling $<
 	$(CC) $< -o $@ $(ASSEMBLER_FLAGS)
 
+$(EXEC_NAME): $(OBJ)
+	$(LINKER) $(OBJ) -o $(EXEC_NAME) $(LINKER_FLAGS)
+
 $(NAME): $(OBJ)
-	$(LINKER) $(OBJ) -o $(NAME) $(LINKER_FLAGS)
+	ar r $(NAME) $(OBJ)
 
 all: $(NAME)
+
+exec: $(EXEC_NAME)
 
 clean:
 	@rm -rf $(OBJ) 
 fclean: clean
-	@rm -rf $(NAME) 
+	@rm -rf $(EXEC_NAME) $(NAME)
 re: clean all 
 
 .PHONY: clean fclean re
