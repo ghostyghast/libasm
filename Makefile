@@ -2,9 +2,9 @@ NAME = libasm.a
 
 EXEC_NAME = asem
 
-SRC = $(wildcard *.a)
+SRC = $(wildcard *.s)
 
-OBJ = $(SRC:.a=.o)
+OBJ = $(SRC:.s=.o)
 
 LINKER = gcc
 
@@ -14,7 +14,7 @@ ASSEMBLER_FLAGS = -f elf64
 
 LINKER_FLAGS = -static -nostdlib
 
-%.o : %.a
+%.o : %.s
 	echo compiling $<
 	$(CC) $< -o $@ $(ASSEMBLER_FLAGS)
 
