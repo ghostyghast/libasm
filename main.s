@@ -4,6 +4,7 @@ section .data
 
 section .text
 	global _start
+	extern ft_strlen
 
 _start: 
 	; sys_write
